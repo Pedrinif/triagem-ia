@@ -16,6 +16,7 @@ RUN npx prisma generate
 # 3) O código. Mudar o código não refaz as camadas de cima.
 COPY tsconfig.json ./
 COPY src ./src
+COPY public ./public
 RUN npm run build
 
 ENV NODE_ENV=production

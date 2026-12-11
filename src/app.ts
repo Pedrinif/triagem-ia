@@ -1,3 +1,4 @@
+import path from "node:path";
 import express from "express";
 import type { ClassificadorIA } from "./classificador.js";
 import type { RepositorioMensagens } from "./repositorio.js";
@@ -16,6 +17,10 @@ type Dependencias = {
 export function criarApp({ classificador, repositorio }: Dependencias) {
   const app = express();
   app.use(express.json());
+
+  // Página de teste (public/index.html), servida na raiz. O caminho parte da
+  // pasta onde o processo roda: a raiz do projeto, e /app dentro do Docker.
+  app.use(express.static(path.resolve("public")));
 
   // Rota de saúde: o Docker usa pra saber se a API está viva.
   app.get("/saude", (_req, res) => {

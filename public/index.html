@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Triagem UltraBebidas</title>
+<style>
+  :root { --fundo:#f6f5f2; --cartao:#fff; --texto:#1c1c1a; --suave:#6b6a64; --linha:#e2e0d9; --acento:#1f4d3a; --acento-forte:#163a2b; --raio:8px; --t:160ms ease; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fundo); color:var(--texto); font:16px/1.5 system-ui, -apple-system, sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:56px 20px 72px; }
+  h1 { font-size:clamp(28px,5vw,40px); line-height:1.1; letter-spacing:-.02em; margin:0 0 12px; }
+  h2 { font-size:15px; margin:36px 0 12px; color:var(--suave); font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
+  p.sub { margin:0 0 32px; color:var(--suave); max-width:56ch; }
+  textarea { width:100%; min-height:96px; padding:12px; font:inherit; border:1px solid var(--linha); border-radius:var(--raio); background:var(--cartao); resize:vertical; transition:border-color var(--t); }
+  textarea:hover { border-color:#c9c6bb; }
+  textarea:focus-visible, button:focus-visible { outline:2px solid var(--acento); outline-offset:2px; }
+  .exemplos { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 16px; }
+  .exemplos button { font:inherit; font-size:14px; min-height:36px; padding:6px 12px; border:1px solid var(--linha); border-radius:var(--raio); background:transparent; color:var(--suave); cursor:pointer; transition:border-color var(--t), color var(--t), transform var(--t); }
+  .exemplos button:hover { border-color:var(--acento); color:var(--acento); transform:translateY(-1px); }
+  .exemplos button:active { transform:translateY(0); }
+  #enviar { font:inherit; font-weight:600; min-height:44px; padding:10px 24px; border:0; border-radius:var(--raio); background:var(--acento); color:#fff; cursor:pointer; transition:background var(--t), transform var(--t); }
+  #enviar:hover:not(:disabled) { background:var(--acento-forte); transform:translateY(-1px); }
+  #enviar:active:not(:disabled) { transform:translateY(1px); }
+  #enviar:disabled { opacity:.6; cursor:wait; }
+  .cartao { background:var(--cartao); border:1px solid var(--linha); border-radius:var(--raio); padding:20px; margin-top:24px; }
+  .selos { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .selo { font-size:13px; font-weight:600; padding:2px 10px; border-radius:999px; background:#ecebe5; }
+  .selo.alta { background:#f8d9d4; color:#7a1f12; }
+  .selo.media { background:#f5e7bf; color:#5e4300; }
+  .selo.baixa { background:#d8ebde; color:#1d4a2d; }
+  .selo.revisao_humana { background:#e4dcf3; color:#3f2a75; }
+  .resposta { margin:0; }
+  .rotulo { font-size:13px; color:var(--suave); margin:0 0 2px; }
+  .erro { color:#7a1f12; }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+  ul { list-style:none; padding:0; margin:0; }
+  li { padding:12px 0; border-top:1px solid var(--linha); }
+  li:first-child { border-top:0; }
+  li .texto { margin:6px 0 0; color:var(--suave); font-size:15px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Triagem de mensagens de clientes</h1>
+  <p class="sub">A IA lê a mensagem, escolhe a categoria e a urgência e sugere uma resposta. Exemplo com a UltraBebidas, uma distribuidora fictícia.</p>
+
+  <label for="texto" class="rotulo">Mensagem do cliente</label>
+  <textarea id="texto" maxlength="2000" placeholder="Ex.: meu motorista está parado no portão e a saída não liberou"></textarea>
+  <div class="exemplos" id="exemplos"></div>
+  <button id="enviar" type="button">Classificar</button>
+
+  <div id="resultado" aria-live="polite"></div>
+
+  <h2>Últimas mensagens</h2>
+  <ul id="lista"></ul>
+</main>
+
+<script>
+const EXEMPLOS = [
+  "meu motorista ta parado no portao faz 3 horas e a saida nao liberou",
+  "quanto ta o palete de lata hoje?",
+  "preciso de 6 paletes de long pra amanha cedo, consegue?",
+  "o pix de ontem ja caiu? meu caminhao ta esperando",
+  "Ganhe dinheiro de casa, clique no link",
+];
+
+const $ = (id) => document.getElementById(id);
+
+function selo(texto, classe) {
+  const el = document.createElement("span");
+  el.className = "selo " + (classe || "");
+  el.textContent = texto;
+  return el;
+}
+
+function cartaoResultado(r) {
+  const cartao = document.createElement("div");
+  cartao.className = "cartao";
+  const selos = document.createElement("div");
+  selos.className = "selos";
+  if (r.status === "ok") {
+    selos.append(selo(r.categoria), selo("urgência " + r.urgencia, r.urgencia));
+  } else {
+    selos.append(selo("revisão humana", "revisao_humana"));
+  }
+  selos.append(selo(r.tentativas + (r.tentativas === 1 ? " tentativa" : " tentativas")));
+  cartao.append(selos);
+  const rotulo = document.createElement("p");
+  rotulo.className = "rotulo";
+  rotulo.textContent = r.status === "ok" ? "Resposta sugerida" : "Motivo";
+  const corpo = document.createElement("p");
+  corpo.className = "resposta";
+  corpo.textContent = r.status === "ok" ? r.resposta_sugerida : r.motivo;
+  cartao.append(rotulo, corpo);
+  return cartao;
+}
+
+async function carregarLista() {
+  const resp = await fetch("/mensagens?limite=10");
+  const itens = await resp.json();
+  const ul = $("lista");
+  ul.replaceChildren();
+  for (const m of itens) {
+    const li = document.createElement("li");
+    const selos = document.createElement("div");
+    selos.className = "selos";
+    if (m.status === "ok") selos.append(selo(m.categoria), selo(m.urgencia, m.urgencia));
+    else selos.append(selo("revisão humana", "revisao_humana"));
+    const texto = document.createElement("p");
+    texto.className = "texto";
+    texto.textContent = m.texto;
+    li.append(selos, texto);
+    ul.append(li);
+  }
+}
+
+async function enviar() {
+  const texto = $("texto").value.trim();
+  const saida = $("resultado");
+  if (!texto) return;
+  $("enviar").disabled = true;
+  $("enviar").textContent = "Classificando...";
+  saida.replaceChildren();
+  try {
+    const resp = await fetch("/mensagens", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ texto }),
+    });
+    const dados = await resp.json();
+    if (!resp.ok) throw new Error(dados.erro || "Erro inesperado.");
+    saida.append(cartaoResultado(dados));
+    await carregarLista();
+  } catch (e) {
+    const p = document.createElement("p");
+    p.className = "erro";
+    p.textContent = e.message;
+    saida.append(p);
+  } finally {
+    $("enviar").disabled = false;
+    $("enviar").textContent = "Classificar";
+  }
+}
+
+for (const ex of EXEMPLOS) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = ex.length > 38 ? ex.slice(0, 36) + "…" : ex;
+  b.title = ex;
+  b.addEventListener("click", () => { $("texto").value = ex; $("texto").focus(); });
+  $("exemplos").append(b);
+}
+$("enviar").addEventListener("click", enviar);
+carregarLista();
+</script>
+</body>
+</html>

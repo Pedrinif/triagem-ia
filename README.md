@@ -63,7 +63,11 @@ Na primeira vez, baixe o modelo de IA dentro do container do Ollama (cerca de 2 
 docker compose exec ollama ollama pull llama3.2
 ```
 
-Teste a API:
+Abra **http://localhost:3000** para testar numa página simples: escreva uma mensagem, clique em Classificar e veja a categoria, a urgência e a resposta sugerida. Ela também lista as últimas mensagens salvas no banco.
+
+![Página de teste](docs/pagina-de-teste.jpg)
+
+Ou teste direto a API:
 
 ```bash
 curl -X POST localhost:3000/mensagens \
@@ -166,6 +170,7 @@ src/
   schemas.ts            contrato Zod (categorias, urgências, resposta)
   repositorio*.ts       interface e implementação com Prisma
   eval/                 cálculo de métricas e execução do eval
+public/                 página de teste (um HTML, servido em /)
 prisma/                 schema e migrations
 eval/                   gabarito, regras, relatório e histórico dos prompts
 compose.yaml            api + db (postgres:17-alpine) + ollama, com volumes

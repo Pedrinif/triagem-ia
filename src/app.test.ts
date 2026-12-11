@@ -71,6 +71,13 @@ describe("API", () => {
       body: JSON.stringify(corpo),
     });
 
+  it("GET / serve a página de teste", async () => {
+    const resposta = await fetch(`${url}/`);
+    expect(resposta.status).toBe(200);
+    expect(resposta.headers.get("content-type")).toContain("text/html");
+    expect(await resposta.text()).toContain("Triagem de mensagens de clientes");
+  });
+
   it("GET /saude responde status ok", async () => {
     const resposta = await fetch(`${url}/saude`);
     expect(resposta.status).toBe(200);
