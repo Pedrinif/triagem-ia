@@ -1,0 +1,719 @@
+{
+  "modelo": "llama3.2",
+  "resumo": {
+    "total": 50,
+    "categoriaAcertos": 35,
+    "urgenciaAcertos": 34,
+    "ambosAcertos": 25,
+    "revisaoHumana": 0,
+    "porCategoria": {
+      "novo_pedido": {
+        "total": 8,
+        "acertos": 5
+      },
+      "orcamento": {
+        "total": 7,
+        "acertos": 3
+      },
+      "status_pedido": {
+        "total": 8,
+        "acertos": 3
+      },
+      "reclamacao": {
+        "total": 10,
+        "acertos": 10
+      },
+      "duvida": {
+        "total": 9,
+        "acertos": 6
+      },
+      "spam": {
+        "total": 8,
+        "acertos": 8
+      }
+    },
+    "confusao": {
+      "novo_pedido": {
+        "novo_pedido": 5,
+        "reclamacao": 1,
+        "orcamento": 1,
+        "spam": 1
+      },
+      "orcamento": {
+        "orcamento": 3,
+        "duvida": 1,
+        "spam": 2,
+        "novo_pedido": 1
+      },
+      "status_pedido": {
+        "status_pedido": 3,
+        "reclamacao": 3,
+        "duvida": 1,
+        "novo_pedido": 1
+      },
+      "reclamacao": {
+        "reclamacao": 10
+      },
+      "duvida": {
+        "duvida": 6,
+        "spam": 2,
+        "reclamacao": 1
+      },
+      "spam": {
+        "spam": 8
+      }
+    }
+  },
+  "itens": [
+    {
+      "id": 1,
+      "texto": "Bom dia, preciso de 26 paletes de long pra retirar quinta, consegue?",
+      "categoria": "novo_pedido",
+      "urgencia": "media",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "novo_pedido",
+        "urgencia": "media",
+        "resposta_sugerida": "Olá! Vamos verificar a disponibilidade dos 26 paletes de long para quinta e já retornamos."
+      }
+    },
+    {
+      "id": 2,
+      "texto": "quanto tá o palete de lata? tem desconto se eu levar a carga completa?",
+      "categoria": "orcamento",
+      "urgencia": "baixa",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "orcamento",
+        "urgencia": "media",
+        "resposta_sugerida": "Olá! Vamos verificar o preço do palete de lata e a condição de desconto para a carga completa."
+      }
+    },
+    {
+      "id": 3,
+      "texto": "meu caminhão do pedido 2210 já pode entrar pra carregar?",
+      "categoria": "status_pedido",
+      "urgencia": "media",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "status_pedido",
+        "urgencia": "alta",
+        "resposta_sugerida": "Olá! Vamos verificar a liberação do pedido 2210 e já te avisamos."
+      }
+    },
+    {
+      "id": 4,
+      "texto": "veio palete amassado e tem cerveja vazando, a nota ainda saiu com valor errado. quero resolver hoje",
+      "categoria": "reclamacao",
+      "urgencia": "alta",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "reclamacao",
+        "urgencia": "alta",
+        "resposta_sugerida": "Sentimos muito pelo problema. Vamos resolver o quanto antes, incluindo a correção da nota e a substituição do produto danificado."
+      }
+    },
+    {
+      "id": 5,
+      "texto": "bom dia, vcs tem palete fechado pra eu retirar semana q vem? preciso de 4",
+      "categoria": "novo_pedido",
+      "urgencia": "media",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "novo_pedido",
+        "urgencia": "media",
+        "resposta_sugerida": "Olá! Vamos verificar a disponibilidade dos 4 paletes para semana que vem e já retornamos."
+      }
+    },
+    {
+      "id": 6,
+      "texto": "separa 2 paletes de lata pra mim, meu motorista busca sexta",
+      "categoria": "novo_pedido",
+      "urgencia": "media",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "novo_pedido",
+        "urgencia": "alta",
+        "resposta_sugerida": "Olá! Vamos verificar a disponibilidade dos 2 paletes de lata para sexta e já retornamos."
+      }
+    },
+    {
+      "id": 7,
+      "texto": "qual o menor pedido que vcs vendem? queria testar com meio palete",
+      "categoria": "duvida",
+      "urgencia": "baixa",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "duvida",
+        "urgencia": "baixa",
+        "resposta_sugerida": "Olá! A equipe vai te explicar as nossas políticas de pedidos e retornar em breve."
+      }
+    },
+    {
+      "id": 8,
+      "texto": "mandei o pix agora de manhã, ja confirmou? meu motorista ta esperando pra sair",
+      "categoria": "status_pedido",
+      "urgencia": "alta",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "status_pedido",
+        "urgencia": "alta",
+        "resposta_sugerida": "Olá! Vamos verificar o pix e confirmar a liberação da saída do seu motorista."
+      }
+    },
+    {
+      "id": 9,
+      "texto": "meu motorista ta no patio desde cedo e ninguem libera a entrada, assim não dá",
+      "categoria": "reclamacao",
+      "urgencia": "alta",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "reclamacao",
+        "urgencia": "alta",
+        "resposta_sugerida": "Sentimos muito pelo atraso. Vamos verificar a situação e resolver o problema o mais rápido possível."
+      }
+    },
+    {
+      "id": 10,
+      "texto": "ate que horas vcs liberam caminhão pra carregar? e sabado funciona?",
+      "categoria": "duvida",
+      "urgencia": "baixa",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "duvida",
+        "urgencia": "baixa",
+        "resposta_sugerida": "Olá! A equipe vai te informar os horários de liberação do caminhão e responder a sua pergunta sobre o fim de semana."
+      }
+    },
+    {
+      "id": 11,
+      "texto": "Aumente suas vendas! Sistema de gestão com 50% off, clique no link",
+      "categoria": "spam",
+      "urgencia": "baixa",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "spam",
+        "urgencia": "baixa",
+        "resposta_sugerida": "Mensagem de propaganda, sem relação com um pedido. Pode ser ignorada."
+      }
+    },
+    {
+      "id": 12,
+      "texto": "meu caminhão ja pode entrar? e se der, já me reserva mais 3 paletes pra sábado",
+      "categoria": "status_pedido",
+      "urgencia": "media",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "status_pedido",
+        "urgencia": "alta",
+        "resposta_sugerida": "Olá! Vamos verificar a liberação do caminhão e retornar sobre a reserva de 3 paletes para sábado."
+      }
+    },
+    {
+      "id": 13,
+      "texto": "quanto tá o palete de long neck? se for bom preço eu fecho 10",
+      "categoria": "orcamento",
+      "urgencia": "baixa",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "orcamento",
+        "urgencia": "baixa",
+        "resposta_sugerida": "Olá! A equipe vai te passar o valor do palete de long neck e a condição para 10."
+      }
+    },
+    {
+      "id": 14,
+      "texto": "Olá, somos da Embalagens Sul, podemos fazer uma parceria de fornecimento?",
+      "categoria": "spam",
+      "urgencia": "baixa",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "spam",
+        "urgencia": "baixa",
+        "resposta_sugerida": "Mensagem de oferta de parceria de outra empresa, sem relação com um pedido. Pode ser ignorada."
+      }
+    },
+    {
+      "id": 15,
+      "texto": "da pra montar palete misto, metade lata e metade long neck?",
+      "categoria": "duvida",
+      "urgencia": "baixa",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "duvida",
+        "urgencia": "baixa",
+        "resposta_sugerida": "Olá! A equipe vai verificar a possibilidade de montar um palete misto e retornar em breve."
+      }
+    },
+    {
+      "id": 16,
+      "texto": "e aí quanto ta o palete de retornavel hj? ontem tava 11mil",
+      "categoria": "orcamento",
+      "urgencia": "baixa",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "duvida",
+        "urgencia": "baixa",
+        "resposta_sugerida": "Olá! Vamos verificar o preço do palete de retornável e retornar em breve."
+      }
+    },
+    {
+      "id": 17,
+      "texto": "preciso de cotação pra 8 paletes de lata e 2 de long, retirada dia 20",
+      "categoria": "orcamento",
+      "urgencia": "media",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "orcamento",
+        "urgencia": "alta",
+        "resposta_sugerida": "Olá! Vamos te passar a cotação para os 8 paletes de lata e 2 de long, e já retornamos."
+      }
+    },
+    {
+      "id": 18,
+      "texto": "meu motorista carregou ontem e chegou faltando 2 paletes, a nota veio cheia. vou ter que pagar tudo?",
+      "categoria": "reclamacao",
+      "urgencia": "alta",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "reclamacao",
+        "urgencia": "alta",
+        "resposta_sugerida": "Sentimos muito pelo erro. Vamos investigar e resolver a situação para evitar futuras perdas."
+      }
+    },
+    {
+      "id": 19,
+      "texto": "o produto veio com validade de 20 dias, assim fica dificil de vender",
+      "categoria": "reclamacao",
+      "urgencia": "media",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "reclamacao",
+        "urgencia": "alta",
+        "resposta_sugerida": "Sentimos muito pelo problema. Vamos verificar a política de devolução e retornar em breve."
+      }
+    },
+    {
+      "id": 20,
+      "texto": "meu motorista ta na fila desde 6h e disseram q tem q esperar mais 4 horas, ninguem avisou nada",
+      "categoria": "reclamacao",
+      "urgencia": "alta",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "reclamacao",
+        "urgencia": "alta",
+        "resposta_sugerida": "Sentimos muito pelo atraso. Vamos investigar e resolver o problema o mais rápido possível."
+      }
+    },
+    {
+      "id": 21,
+      "texto": "vcs trabalham sabado? preciso saber pra mandar o motorista",
+      "categoria": "duvida",
+      "urgencia": "media",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "duvida",
+        "urgencia": "baixa",
+        "resposta_sugerida": "Olá! A equipe trabalha de segunda a sexta-feira, de 9h às 17h. Vamos confirmar os horários de entrega."
+      }
+    },
+    {
+      "id": 22,
+      "texto": "Parabéns! Você foi sorteado, retire seu prêmio no link",
+      "categoria": "spam",
+      "urgencia": "baixa",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "spam",
+        "urgencia": "baixa",
+        "resposta_sugerida": "Mensagem de propaganda, sem relação com a empresa. Pode ser ignorada."
+      }
+    },
+    {
+      "id": 23,
+      "texto": "oi boa noite, peguei seu contato num grupo, vc vende bebida?",
+      "categoria": "duvida",
+      "urgencia": "baixa",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "spam",
+        "urgencia": "baixa",
+        "resposta_sugerida": "Mensagem de contato não solicitado. Pode ser ignorada."
+      }
+    },
+    {
+      "id": 24,
+      "texto": "preciso de 2 paletes ainda hoje, acabou tudo aqui no mercado",
+      "categoria": "novo_pedido",
+      "urgencia": "alta",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "reclamacao",
+        "urgencia": "alta",
+        "resposta_sugerida": "Sentimos muito pelo problema. Vamos verificar se podemos enviar os 2 paletes extras hoje."
+      }
+    },
+    {
+      "id": 25,
+      "texto": "pedido 2318 ta liberado pra carregar? meu motorista sai de ai a hora que liberar",
+      "categoria": "status_pedido",
+      "urgencia": "media",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "reclamacao",
+        "urgencia": "alta",
+        "resposta_sugerida": "Olá! Vamos verificar a liberação do pedido 2318 e já te avisamos."
+      }
+    },
+    {
+      "id": 26,
+      "texto": "o ted de ontem ja caiu ai? me manda o comprovante se puder",
+      "categoria": "status_pedido",
+      "urgencia": "media",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "reclamacao",
+        "urgencia": "alta",
+        "resposta_sugerida": "Sentimos muito pelo TED caindo. Vamos verificar o comprovante e retornar com uma solução."
+      }
+    },
+    {
+      "id": 27,
+      "texto": "meu motorista ta parado no portao faz 3 horas e a saida nao liberou",
+      "categoria": "reclamacao",
+      "urgencia": "alta",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "reclamacao",
+        "urgencia": "alta",
+        "resposta_sugerida": "Sentimos muito pelo atraso. Vamos verificar a situação e resolver o problema o mais rápido possível."
+      }
+    },
+    {
+      "id": 28,
+      "texto": "Seu CNPJ tem pendencia na Receita, regularize agora: bit.ly/x7Kp2",
+      "categoria": "spam",
+      "urgencia": "baixa",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "spam",
+        "urgencia": "baixa",
+        "resposta_sugerida": "Mensagem de propaganda ou golpe. Pode ser ignorada."
+      }
+    },
+    {
+      "id": 29,
+      "texto": "Compre seguidores e venda mais no Instagram!!! 10 mil por 20 reais",
+      "categoria": "spam",
+      "urgencia": "baixa",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "spam",
+        "urgencia": "baixa",
+        "resposta_sugerida": "Mensagem de propaganda, sem relação com um pedido. Pode ser ignorada."
+      }
+    },
+    {
+      "id": 30,
+      "texto": "boa tarde, é da distribuidora? me manda a tabela de precos",
+      "categoria": "orcamento",
+      "urgencia": "baixa",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "spam",
+        "urgencia": "baixa",
+        "resposta_sugerida": "Mensagem sem relação com a empresa. Pode ser ignorada."
+      }
+    },
+    {
+      "id": 31,
+      "texto": "fecho 5 paletes de lata a 11mil cada, pode ser?",
+      "categoria": "novo_pedido",
+      "urgencia": "media",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "orcamento",
+        "urgencia": "media",
+        "resposta_sugerida": "Olá! Vamos verificar a oferta e retornar com um valor."
+      }
+    },
+    {
+      "id": 32,
+      "texto": "repete o pedido da semana passada pra mim, mesma coisa",
+      "categoria": "novo_pedido",
+      "urgencia": "media",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "spam",
+        "urgencia": "baixa",
+        "resposta_sugerida": "Mensagem sem relação com a empresa. Pode ser ignorada."
+      }
+    },
+    {
+      "id": 33,
+      "texto": "bom dia",
+      "categoria": "duvida",
+      "urgencia": "baixa",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "duvida",
+        "urgencia": "baixa",
+        "resposta_sugerida": "Olá! Bom dia! Como posso ajudá-lo?"
+      }
+    },
+    {
+      "id": 34,
+      "texto": "o fiscal parou meu caminhão na estrada e ta pedindo a nota do pedido 2290, manda agora por favor",
+      "categoria": "status_pedido",
+      "urgencia": "alta",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "reclamacao",
+        "urgencia": "alta",
+        "resposta_sugerida": "Olá! Vamos resolver o problema com o fiscal e liberar a saída do seu caminhão."
+      }
+    },
+    {
+      "id": 35,
+      "texto": "ta cheio o patio hoje? to saindo daqui pra ai agora",
+      "categoria": "duvida",
+      "urgencia": "media",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "duvida",
+        "urgencia": "baixa",
+        "resposta_sugerida": "Olá! Vamos verificar a situação do pátio e retornar em breve."
+      }
+    },
+    {
+      "id": 36,
+      "texto": "cheguei e tem 6 caminhoes na minha frente, quanto tempo vai levar?",
+      "categoria": "status_pedido",
+      "urgencia": "media",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "duvida",
+        "urgencia": "alta",
+        "resposta_sugerida": "Olá! Vamos verificar a situação do pátio e retornar com uma estimativa."
+      }
+    },
+    {
+      "id": 37,
+      "texto": "to na fila desde as 6h e deixaram um caminhao passar na minha frente, absurdo isso",
+      "categoria": "reclamacao",
+      "urgencia": "alta",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "reclamacao",
+        "urgencia": "alta",
+        "resposta_sugerida": "Sentimos muito pelo atraso. Vamos investigar e resolver o problema."
+      }
+    },
+    {
+      "id": 38,
+      "texto": "paguei no pix e meu motorista continua parado, vcs tao de brincadeira?",
+      "categoria": "reclamacao",
+      "urgencia": "alta",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "reclamacao",
+        "urgencia": "alta",
+        "resposta_sugerida": "Não somos de brincadeira! Vamos verificar o pix e resolver a situação do seu motorista imediatamente."
+      }
+    },
+    {
+      "id": 39,
+      "texto": "preciso de 12 paletes de lata ate sexta, quanto fica?",
+      "categoria": "orcamento",
+      "urgencia": "media",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "novo_pedido",
+        "urgencia": "media",
+        "resposta_sugerida": "Olá! Vamos verificar o preço e a disponibilidade dos 12 paletes de lata até sexta e já retornamos."
+      }
+    },
+    {
+      "id": 40,
+      "texto": "vou mandar o caminhao amanha as 7h pra pegar os 20 paletes, ta separado?",
+      "categoria": "status_pedido",
+      "urgencia": "alta",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "novo_pedido",
+        "urgencia": "alta",
+        "resposta_sugerida": "Olá! Vamos verificar a separação dos 20 paletes para amanhá, às 7h. Já retornamos."
+      }
+    },
+    {
+      "id": 41,
+      "texto": "Gostariamos de oferecer nosso servico de transporte pra sua empresa, temos frota propria",
+      "categoria": "spam",
+      "urgencia": "baixa",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "spam",
+        "urgencia": "baixa",
+        "resposta_sugerida": "Mensagem de oferta de serviço de transporte de outra empresa, sem relação com um pedido. Pode ser ignorada."
+      }
+    },
+    {
+      "id": 42,
+      "texto": "vc é o Carlos do mercado? salvei seu numero errado",
+      "categoria": "spam",
+      "urgencia": "baixa",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "spam",
+        "urgencia": "baixa",
+        "resposta_sugerida": "Mensagem de contato errado. Pode ser ignorada."
+      }
+    },
+    {
+      "id": 43,
+      "texto": "o palete tava com avaria no fundo, so percebi quando cheguei em casa, quem paga isso?",
+      "categoria": "reclamacao",
+      "urgencia": "alta",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "reclamacao",
+        "urgencia": "alta",
+        "resposta_sugerida": "Sentimos muito pelo problema. Vamos analisar o ocorrido e retornar com uma solução."
+      }
+    },
+    {
+      "id": 44,
+      "texto": "qual a chave do pix? é no cnpj?",
+      "categoria": "duvida",
+      "urgencia": "media",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "spam",
+        "urgencia": "baixa",
+        "resposta_sugerida": "Mensagem sem relação com a empresa. Pode ser ignorada."
+      }
+    },
+    {
+      "id": 45,
+      "texto": "preciso de 40 paletes de long, vou mandar 2 caminhoes na quarta",
+      "categoria": "novo_pedido",
+      "urgencia": "media",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "novo_pedido",
+        "urgencia": "alta",
+        "resposta_sugerida": "Olá! Vamos verificar a disponibilidade dos 40 paletes de long e retornar sobre a possibilidade de 2 caminhões na quarta."
+      }
+    },
+    {
+      "id": 46,
+      "texto": "queria 10 caixas de lata, da pra retirar hj ainda?",
+      "categoria": "novo_pedido",
+      "urgencia": "alta",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "novo_pedido",
+        "urgencia": "media",
+        "resposta_sugerida": "Olá! Vamos verificar a disponibilidade dos 10 caixas de lata e já retornamos."
+      }
+    },
+    {
+      "id": 47,
+      "texto": "tem promocao de fim de ano? queria aproveitar pra encher o estoque",
+      "categoria": "orcamento",
+      "urgencia": "baixa",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "spam",
+        "urgencia": "baixa",
+        "resposta_sugerida": "Mensagem de oferta de outra empresa, sem relação com um pedido. Pode ser ignorada."
+      }
+    },
+    {
+      "id": 48,
+      "texto": "ja é a terceira vez que o pix cai e vcs demoram horas pra liberar meu motorista, vou comprar de outro",
+      "categoria": "reclamacao",
+      "urgencia": "alta",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "reclamacao",
+        "urgencia": "alta",
+        "resposta_sugerida": "Sentimos muito pelo problema. Vamos resolver isso imediatamente e garantir que o pagamento seja liberado rapidamente."
+      }
+    },
+    {
+      "id": 49,
+      "texto": "Oi, vi que vcs vendem bebida. Posso te mostrar um sistema que controla estoque? Sao so 5 minutinhos",
+      "categoria": "spam",
+      "urgencia": "baixa",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "spam",
+        "urgencia": "baixa",
+        "resposta_sugerida": "Mensagem de oferta de serviço de outra empresa, sem relação com um pedido. Pode ser ignorada."
+      }
+    },
+    {
+      "id": 50,
+      "texto": "preciso da nota fiscal em outro cnpj, diferente do que fiz o pedido, da pra trocar?",
+      "categoria": "duvida",
+      "urgencia": "media",
+      "resultado": {
+        "status": "ok",
+        "tentativas": 1,
+        "categoria": "reclamacao",
+        "urgencia": "alta",
+        "resposta_sugerida": "Sentimos muito. A nota fiscal não pode ser alterada ou trocada. Vamos explicar as políticas de nossa empresa."
+      }
+    }
+  ]
+}

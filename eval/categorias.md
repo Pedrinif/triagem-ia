@@ -40,4 +40,12 @@ Se você hesitar pra rotular uma mensagem, a regra abaixo está mal definida. Aj
 - Pergunta de status **sem reclamação**, mesmo com motorista parado: `status_pedido`.
 - Quantidade fora do normal (meio palete, 3 caixas, 40 paletes): continua `novo_pedido`.
 
+- **Relatar um problema** ("meu motorista está parado há 3 horas") é `reclamacao`, mesmo sem palavrão. **Perguntar** ("já confirmou? meu motorista está esperando") é `status_pedido`.
+- Perguntar só se o caminhão **já pode entrar** (sem dizer que ele está parado esperando) é `status_pedido` com urgência `media`.
+- `alta` por prazo vale para **hoje ou amanhã** (ex.: "amanhã às 7h"). Dias à frente ("quinta", "dia 20") são `media`.
+- Produto **avariado ou faltando** é `alta`. Validade curta é `media`.
+- Nota fiscal de um pedido (inclusive pedida por fiscal na estrada) é `status_pedido`.
+- Pergunta sobre o pátio ou a fila em geral, sem falar de um pedido dele, é `duvida`. Sobre a vez dele na fila é `status_pedido`.
+- Parceria, oferta de serviço ou mensagem para número errado é `spam`.
+
 Quando aparecer um caso novo que te fez hesitar, anote aqui a decisão.

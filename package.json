@@ -12,7 +12,8 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "eval": "tsx src/eval/executar.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
