@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { ClassificadorIA } from "./classificador.js";
-import { PROMPT_SISTEMA } from "./prompt.js";
+import { EXEMPLOS, PROMPT_SISTEMA } from "./prompt.js";
 import { resultadoIASchema } from "./schemas.js";
 
 // O Ollama aceita um "JSON Schema" no campo `format` e então só consegue
@@ -27,9 +27,16 @@ export class ClassificadorOllama implements ClassificadorIA {
         format: formatoJson,
         // temperature 0 = a IA escolhe sempre a opção mais provável.
         // Menos "criatividade", mais consistência (bom pra classificar).
-        options: { temperature: 0 },
+        // num_ctx: tamanho da "memória de curto prazo". O prompt com os
+        // exemplos passa de 2 mil tokens, então damos folga.
+        options: { temperature: 0, num_ctx: 6144 },
         messages: [
           { role: "system", content: PROMPT_SISTEMA },
+          // Few-shot: cada exemplo vira um par "cliente disse / IA respondeu".
+          ...EXEMPLOS.flatMap(({ texto: exemplo, ...resposta }) => [
+            { role: "user", content: exemplo },
+            { role: "assistant", content: JSON.stringify(resposta) },
+          ]),
           { role: "user", content: texto },
         ],
       }),
