@@ -1,0 +1,49 @@
+# Três serviços: api (nosso código), db (Postgres) e ollama (a IA local).
+# Eles se falam pelo NOME do serviço: a api acessa "db:5432" e "ollama:11434".
+services:
+  api:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/saude"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      # 5433 no seu Mac pra não brigar com outro Postgres que você já use na 5432.
+      - "5433:5432"
+    volumes:
+      - triagem_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  ollama:
+    image: ollama/ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      # Os modelos de IA ficam aqui, pra não serem baixados de novo a cada subida.
+      - triagem_ollama_models:/root/.ollama
+
+volumes:
+  triagem_pgdata:
+  triagem_ollama_models:
