@@ -102,7 +102,7 @@ Relatórios completos de cada versão em [`eval/historico/`](eval/historico/). N
 - Na v1, `reclamacao` acertava 100%, mas só porque a IA jogava nela tudo o que tinha pressa. Ler só o acerto por categoria enganava; a matriz de confusão mostrou o problema.
 - A v2 foi a mudança que mais rendeu: `novo_pedido` foi de 1 para 6 acertos em 8.
 - A v3 melhorou a urgência, mas a IA passou a marcar como `spam` mensagens de clientes reais ("me manda a tabela de preços"). É o erro mais caro, porque um cliente pode ficar sem resposta.
-- De uma versão para outra a diferença é de 1 ou 2 mensagens em 50. Isso indica que o modelo chegou ao limite do que o prompt consegue.
+- De uma versão para outra a diferença é de 1 ou 2 mensagens em 50. Isso sugere que o llama3.2 chegou ao limite do que o prompt consegue, mas 50 mensagens não bastam para afirmar.
 
 **Limites desta medição:** eu ajustei o prompt olhando os mesmos 50 casos usados para medir, então os números tendem a ser otimistas para mensagens novas. Os exemplos do prompt são inventados à parte, e um teste automático (`src/prompt.test.ts`) garante que nenhum é cópia do gabarito.
 
@@ -111,7 +111,7 @@ Relatórios completos de cada versão em [`eval/historico/`](eval/historico/). N
 - **Formato correto não quer dizer resposta correta.** Com o schema forçado, 0 das 50 respostas vieram inválidas, e mesmo assim só metade acertou categoria e urgência. Validar o formato e medir o conteúdo são problemas separados.
 - **Um número só engana.** Os 100% de `reclamacao` escondiam uma categoria que absorvia o resto. Foi a matriz de confusão que mostrou isso.
 - **O gabarito faz parte do produto.** Rotulei três mensagens de um jeito que contradizia as minhas próprias regras (#27, #40 e #43). Corrigi os rótulos e escrevi os casos de borda em `categorias.md`: regra e rótulo precisam concordar, senão o eval mede o rótulo errado.
-- **Prompt tem teto em modelo pequeno.** Depois da v2, cada ajuste consertava alguns casos e quebrava outros, dentro de 1 ou 2 mensagens. Continuar mexendo olhando os mesmos 50 casos é decorar a prova. O próximo passo certo seria separar um conjunto de validação que eu nunca olho durante os ajustes.
+- **Parece haver um teto de prompt em modelo pequeno.** Depois da v2, cada ajuste consertava alguns casos e quebrava outros, dentro de 1 ou 2 mensagens. Continuar mexendo olhando os mesmos 50 casos é decorar a prova. O próximo passo certo seria separar um conjunto de validação que eu nunca olho durante os ajustes.
 - **Interface antes de implementação.** `ClassificadorIA` e `RepositorioMensagens` deixaram testar a lógica de retry sem IA nem banco de verdade: 24 testes rodam em menos de meio segundo.
 - **Docker no Mac custa memória.** A imagem do Ollama tem 6 GB, e a VM do Docker chegou a reservar 8 GB dos 16 GB da máquina. Sem GPU, a IA roda só na CPU.
 
