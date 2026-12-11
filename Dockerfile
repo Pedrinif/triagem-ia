@@ -8,7 +8,12 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
-# 2) O código. Mudar o código não refaz o npm ci.
+# 2) O desenho do banco. Gera o cliente do Prisma (os tipos TypeScript).
+COPY prisma ./prisma
+COPY prisma.config.ts ./
+RUN npx prisma generate
+
+# 3) O código. Mudar o código não refaz as camadas de cima.
 COPY tsconfig.json ./
 COPY src ./src
 RUN npm run build
@@ -16,4 +21,5 @@ RUN npm run build
 ENV NODE_ENV=production
 EXPOSE 3000
 
-CMD ["npm", "start"]
+# Ao subir, aplica as migrations pendentes e só então liga a API.
+CMD ["sh", "-c", "npx prisma migrate deploy && npm start"]

@@ -1,0 +1,51 @@
+// O "desenho" do banco. O Prisma lê este arquivo e gera:
+//  1) o SQL da tabela (migration), e
+//  2) um cliente TypeScript com tipos, pra gente não escrever SQL na mão.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Categoria {
+  novo_pedido
+  orcamento
+  status_pedido
+  reclamacao
+  duvida
+  spam
+}
+
+enum Urgencia {
+  baixa
+  media
+  alta
+}
+
+enum StatusTriagem {
+  ok
+  revisao_humana
+}
+
+// Uma linha por mensagem recebida, com o resultado da triagem.
+// Quando a IA falha duas vezes, status = revisao_humana e
+// categoria/urgencia/resposta ficam vazias (por isso o "?").
+model Mensagem {
+  id               Int           @id @default(autoincrement())
+  texto            String
+  status           StatusTriagem
+  categoria        Categoria?
+  urgencia         Urgencia?
+  respostaSugerida String?
+  motivoRevisao    String?
+  tentativas       Int
+  criadoEm         DateTime      @default(now())
+
+  @@index([criadoEm])
+  @@map("mensagens")
+}
